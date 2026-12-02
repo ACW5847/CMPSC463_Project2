@@ -1,0 +1,37 @@
+# Python virtual environments
+.venv/
+venv/
+
+# Python generated files
+__pycache__/
+*.pyc
+*.pyo
+
+# IDE configuration
+.idea/
+.vscode/
+
+# Cached requests
+cache/
+
+# Raw OpenStreetMap datasets
+*.osm.pbf
+
+# Obsolete graph formats
+*.pkl
+*.graphml
+
+# Intermediate datasets
+data/*/edges.parquet
+data/*/facilities_original.csv
+data/*/facilities_cleaned.csv
+
+# Dataset backups
+data/dataset_backup_*/
+
+# Environment variables
+.env
+
+# Operating system files
+.DS_Store
+Thumbs.db

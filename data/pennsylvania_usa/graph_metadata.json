@@ -1,0 +1,6 @@
+{
+    "crs": "EPSG:4326",
+    "simplified": true,
+    "directed": true,
+    "multigraph": true
+}
