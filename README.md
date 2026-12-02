@@ -38,6 +38,6 @@ start_node = ox.distance.nearest_nodes(
 )
 ```
 
-Use the starting node and facility node IDs with Dijkstra's algorithm, using `length` as the edge weight.
+Use the starting node and facility node IDs with Dijkstra's algorithm, using length as the edge weight.
 
 Leave FORCE_REBUILD = False in process_data.py since we dont need to regenerate the dataset
