@@ -47,15 +47,18 @@ Leave FORCE_REBUILD = False in process_data.py since we dont need to regenerate 
 
 ## Backend
 
-The backend exposes two functions: `load_data()` and `find_nearest_facilities()`.
+The backend exposes three functions: `load_data()`, `location_search()`, and `find_nearest_facilities()`.
 
 Usage:
 ```python
 from backend import *
 
 graph, facilities = load_data()
-results = find_nearest_facilities(graph, facilities, 40.116481, -75.111085) # Example location (Penn State Abington)
+address, (latitude, longitude) = location_search("penn state abington")[0]
+results = find_nearest_facilities(graph, facilities, latitude, longitude)
 ```
+
+`location_search()` returns the addresses and geographic locations from a search query.
 
 `find_nearest_facilities()` returns a list of dictionaries containing all relevant information about the facilities that were found, sorted from closest to farthest:
 - `name`: name of facility
@@ -66,4 +69,4 @@ results = find_nearest_facilities(graph, facilities, 40.116481, -75.111085) # Ex
 - `route`: list of latitude/longitude points along the shortest path to facility
 - `path`: list of nodes along shortest path to facility
 
-The number of facilities to search for can also be specified with the `limit` parameter.
+For both functions, the number of locations or facilities to search for can be specified with the `limit` parameter.
