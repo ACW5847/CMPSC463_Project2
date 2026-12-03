@@ -1,4 +1,6 @@
-## Data Processing / Backend Notes
+# Implementation Notes
+
+## Data Processing
 
 Python version used: 3.13.14
 
@@ -25,7 +27,7 @@ facilities = pd.read_csv(DATA_DIR / "facilities.csv")
 - Graph loading takes approximately 12 seconds. Only load it once during backend startup
 - Edge weights are stored under length in meters
 - Node coordinates are stored as x (longitude) and y (latitude)
-- Each facilitys node_id corresponds to its nearest road network node
+- Each facility's node_id corresponds to its nearest road network node
 - snap_distance represents the distance between a facility and its associated road node in meters
 
 To match a users coordinates to the nearest road node:
@@ -41,3 +43,27 @@ start_node = ox.distance.nearest_nodes(
 Use the starting node and facility node IDs with Dijkstra's algorithm, using length as the edge weight.
 
 Leave FORCE_REBUILD = False in process_data.py since we dont need to regenerate the dataset
+
+
+## Backend
+
+The backend exposes two functions: `load_data()` and `find_nearest_facilities()`.
+
+Usage:
+```python
+from backend import *
+
+graph, facilities = load_data()
+results = find_nearest_facilities(graph, facilities, 40.116481, -75.111085) # Example location (Penn State Abington)
+```
+
+`find_nearest_facilities()` returns a list of dictionaries containing all relevant information about the facilities that were found, sorted from closest to farthest:
+- `name`: name of facility
+- `type`: type of service the facility provides
+- `latitude`/`longitude`: the geographic location of the facility
+- `network_distance`: distance between starting node and facility node in network
+- `distance`: total distance, including snapping distances between network and start/facility
+- `route`: list of latitude/longitude points along the shortest path to facility
+- `path`: list of nodes along shortest path to facility
+
+The number of facilities to search for can also be specified with the `limit` parameter.

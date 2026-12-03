@@ -226,7 +226,6 @@ def find_nearest_facilities(graph: nx.MultiDiGraph, facilities: pd.DataFrame,
             "type": facility["healthcare"] if facility["healthcare"] else facility["amenity"],
             "latitude": facility["latitude"],
             "longitude": facility["longitude"],
-            "facility": facility,                   # Full facility column for obtaining remaining values
             "distance": total_distance,             # Total distance including snapping
             "network_distance": network_distance,   # Distance between starting node and facility node
             "route": route,                         # List of latitude/longitude to get from start to facility
