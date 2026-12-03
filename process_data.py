@@ -16,6 +16,7 @@ import math
 import time
 import tempfile
 import shutil
+import sys
 from pathlib import Path
 
 import geopandas as gpd
@@ -30,7 +31,8 @@ FORCE_REBUILD = False
 DUPLICATE_THRESHOLD = 100
 N_EDGE_PARTS = 3
 MAX_FILE_SIZE = 80 * 1024 ** 2
-DATA_DIR = Path(__file__).resolve().parent / "data" / REGION.lower().replace(",", "").replace(" ", "_")
+APP_DIR = Path(sys.executable).parent if getattr(sys, "frozen", False) else Path(__file__).resolve().parent
+DATA_DIR = APP_DIR / "data" / REGION.lower().replace(",", "").replace(" ", "_")
 
 HEALTHCARE_TAGS = {
     "amenity": ["hospital", "clinic", "doctors"],

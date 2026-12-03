@@ -11,6 +11,10 @@ __pycache__/
 .idea/
 .vscode/
 
+# Build output
+build/
+dist/
+
 # Cached requests
 cache/
 

@@ -16,6 +16,10 @@ if TYPE_CHECKING:
 
 from process_data import DATA_DIR, load_graph
 
+FACILITY_CATEGORIES = ("hospital", "clinic", "doctor")
+PA_VIEWBOX = [(42.27, -80.52), (39.72, -74.69)]
+NOMINATIM_USER_AGENT = "pa-healthcare-finder"
+
 
 def load_data(debug=True) -> tuple[nx.MultiDiGraph, pd.DataFrame]:
     """
@@ -33,11 +37,31 @@ def load_data(debug=True) -> tuple[nx.MultiDiGraph, pd.DataFrame]:
 
     dbprint("Loading healthcare facilities...")
     facilities = pd.read_csv(DATA_DIR / "facilities.csv")
+    facilities["name"] = facilities["name"].str.replace(r"^name=", "", regex=True).str.strip()
+    facilities["category"] = [facility_category(a, h) for a, h in zip(facilities["amenity"], facilities["healthcare"])]
 
     dbprint(f"Loaded {graph.number_of_nodes()} road nodes")
     dbprint(f"Loaded {len(facilities)} healthcare facilities")
 
     return graph, facilities
+
+
+def facility_type(amenity, healthcare) -> str:
+    for value in (healthcare, amenity):
+        if isinstance(value, str) and value.strip() and value.strip().casefold() != "yes":
+            return value.strip()
+    return "unknown"
+
+
+def facility_category(amenity, healthcare) -> str:
+    for value in (healthcare, amenity):
+        if isinstance(value, str):
+            for part in value.split(";"):
+                part = part.strip().casefold()
+                part = "doctor" if part == "doctors" else part
+                if part in FACILITY_CATEGORIES:
+                    return part
+    return "other"
 
 
 def get_nearest_node(graph: nx.MultiDiGraph, latitude: float, longitude: float):
@@ -60,6 +84,9 @@ def location_search(query: str, limit: int = 5) -> list[tuple[str, tuple[float, 
     :return:        List of found addresses as (address name, (latitude, longitude))
     """
 
-    geolocator = Nominatim(user_agent="python_app")
-    locations = geolocator.geocode(query, exactly_one=False, limit=limit)
+    geolocator = Nominatim(user_agent=NOMINATIM_USER_AGENT, timeout=10)
+    locations = geolocator.geocode(query, exactly_one=False, limit=limit,
+                                   viewbox=PA_VIEWBOX, bounded=True, country_codes="us")
+    if not locations:
+        return []
     return [(location.address, (location.latitude, location.longitude)) for location in locations]

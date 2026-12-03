@@ -2,7 +2,7 @@
 
 ## Data Processing
 
-Python version used: 3.13.14
+Python version used: 3.13 (the pinned requirements need 3.12 or newer)
 
 Install dependencies:
 
@@ -68,5 +68,35 @@ results = find_nearest_facilities(graph, facilities, latitude, longitude)
 - `distance`: total distance, including snapping distances between network and start/facility
 - `route`: list of latitude/longitude points along the shortest path to facility
 - `path`: list of nodes along shortest path to facility
+- `category`: `hospital`, `clinic`, or `doctor`, used by the app's filter
+- `steps`: turn-by-turn directions, each a dict with `maneuver`, `instruction`, and `distance` in meters
+- `duration`: estimated drive time in seconds, based on `maxspeed` or a default speed for the road type
+
+At most `limit` facilities are returned, even when several facilities share a road node.
+
+`location_search()` only returns places inside Pennsylvania and returns an empty list when nothing matches.
+
+`load_data()` adds a `category` column to the facilities DataFrame, so you can filter it before passing it to `find_nearest_facilities()`.
+
+
+## Desktop App
+
+The app is built with CustomTkinter and tkintermapview, so the whole project stays in Python.
+
+Run it from source:
+
+```bash
+python app.py
+```
+
+Search for a place or address (or type `latitude, longitude`), pick a match if there are several, then filter by facility type and click a result to see its route and directions. Map tiles and address search need an internet connection.
+
+Build the Windows executable:
+
+```bash
+python build.py
+```
+
+The app is written to `dist/PA Healthcare Finder/`, with the road network data copied into its `data` folder. Share the whole folder, not just the `.exe`. The build is roughly 560 MB.
 
 For both functions, the number of locations or facilities to search for can be specified with the `limit` parameter.
