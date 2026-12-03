@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import pandas as pd
 import osmnx as ox
+from geopy.geocoders import Nominatim
 
 from typing import TYPE_CHECKING
 if TYPE_CHECKING:
@@ -49,3 +50,16 @@ def get_nearest_node(graph: nx.MultiDiGraph, latitude: float, longitude: float):
     )
 
     return node_id, float(distance)
+
+
+def location_search(query: str, limit: int = 5) -> list[tuple[str, tuple[float, float]]]:
+    """
+    Search for a location.
+    :param query:   Search text. Can be address, zip code, etc.
+    :param limit:   Number of results to return
+    :return:        List of found addresses as (address name, (latitude, longitude))
+    """
+
+    geolocator = Nominatim(user_agent="python_app")
+    locations = geolocator.geocode(query, exactly_one=False, limit=limit)
+    return [(location.address, (location.latitude, location.longitude)) for location in locations]
