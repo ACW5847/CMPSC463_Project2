@@ -81,22 +81,10 @@ At most `limit` facilities are returned, even when several facilities share a ro
 
 ## Desktop App
 
-The app is built with CustomTkinter and tkintermapview, so the whole project stays in Python.
+The app is built with CustomTkinter and tkintermapview.
 
 Run it from source:
 
 ```bash
 python app.py
 ```
-
-Search for a place or address (or type `latitude, longitude`), pick a match if there are several, then filter by facility type and click a result to see its route and directions. Map tiles and address search need an internet connection.
-
-Build the Windows executable:
-
-```bash
-python build.py
-```
-
-The app is written to `dist/PA Healthcare Finder/`, with the road network data copied into its `data` folder. Share the whole folder, not just the `.exe`. The build is roughly 560 MB.
-
-For both functions, the number of locations or facilities to search for can be specified with the `limit` parameter.
