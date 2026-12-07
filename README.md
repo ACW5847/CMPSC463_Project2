@@ -1,16 +1,36 @@
+# Report
+
+Read the project report at [REPORT.md](REPORT.md)
+
+# Setup
+
+Python version used: 3.13 (the pinned requirements need 3.12 or newer)
+
+Clone the repository, then install dependencies:
+
+```shell
+pip install -r requirements.txt
+```
+
+All required data is included and preprocessed in the repository; you can run it right away.
+
+You can run the project from the Python interpreter
+
+```shell
+python app.py
+```
+
+or build a runnable executable at `dist\PA Healthcare Finder\PA Healthcare Finder.exe`
+
+```shell
+python build.py
+```
+
 # Implementation Notes
 
 ## Data Processing
 
-Python version used: 3.13 (the pinned requirements need 3.12 or newer)
-
-Install dependencies:
-
-```bash
-pip install -r requirements.txt
-```
-
-All processed datasets are included in the repository--no additional data downloads or preprocessing are required
+All processed datasets are included in the repository—no additional data downloads or preprocessing are required
 
 To load the graph and facility data:
 
@@ -42,7 +62,7 @@ start_node = ox.distance.nearest_nodes(
 
 Use the starting node and facility node IDs with Dijkstra's algorithm, using length as the edge weight.
 
-Leave FORCE_REBUILD = False in process_data.py since we dont need to regenerate the dataset
+Leave `FORCE_REBUILD = False` in `process_data.py` since we don't need to regenerate the dataset
 
 
 ## Backend
@@ -83,8 +103,15 @@ At most `limit` facilities are returned, even when several facilities share a ro
 
 The app is built with CustomTkinter and tkintermapview.
 
-Run it from source:
+Run it from source
 
 ```bash
 python app.py
 ```
+
+or build an executable with
+
+```bash
+python build.py
+```
+
