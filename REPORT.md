@@ -28,6 +28,15 @@ A user looking for healthcare services needs to determine which facilities are p
 
 Access to healthcare is of significant geographic and logistical concern. Knowing which facilities are nearby can help individuals make more informed decisions about where to seek care. This project is meaningful because it applies graph algorithms to a practical problem involving real-world geographic data. It demonstrates how algorithms studied in theory can be incorporated into a practical interactive application that addresses a recognizable need. 
 
+## Team Contributions
+
+The project was divided into three primary areas of responsibility:
+
+- **Anthony Wert - Data Processing:** Responsible for geographic data collection, road network construction, healthcare facility extraction, data cleaning, validation, and storage optimization.
+
+- **Colin Shields - Backend Development:** Responsible for implementing graph algorithms, shortest-path calculations, healthcare facility searches, route reconstruction, travel time estimation, and directions.
+
+- **Eric Liu - Frontend Development:** Responsible for designing and implementing the graphical user interface, interactive map, search functionality, result presentation, and backend integration.
 
 ## Code Structure
 
@@ -243,4 +252,8 @@ One of the main challenges is ensuring the accuracy of the geographic data and t
 The project applies several concepts from throughout the course, particularly in graph theory, weighted directional graphs, priority queues, shortest-path algorithms, and algorithmic time complexity. It also illustrates how an algorithm's theoretical behavior can be incorporated into a sophisticated software system.
 
 Overall, the project provides a functional demonstration of how shortest-path algorithms can improve the interpretation of geographic accessibility of healthcare. Although the application has limitations as a real-world tool, it provides a foundation for further development into a more comprehensive healthcare accessibility system.
+
+## AI Usage
+
+AI tools were used throughout development to assist with implementation, troubleshooting, and exploring potential solutions to technical challenges. AI also provided guidance on relevant libraries, algorithms, and optimization techniques. Suggestions and generated code were reviewed, tested, and refined as needed throughout the development process.
 
